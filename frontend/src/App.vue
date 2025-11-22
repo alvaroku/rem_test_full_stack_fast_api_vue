@@ -1,47 +1,25 @@
-<script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
-</script>
-
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
-
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-    </div>
-  </header>
-
-  <main>
-    <TheWelcome />
-  </main>
+  <div class="min-h-screen bg-gray-100 p-6">
+    <header class="max-w-4xl mx-auto mb-6 flex items-center justify-between">
+      <div>
+        <h1 class="text-2xl font-semibold">Backoffice</h1>
+        <p class="text-sm text-gray-600">Prueba</p>
+      </div>
+      <nav>
+        <ul class="flex gap-3">
+          <li>
+            <router-link to="/" class="px-3 py-1 rounded hover:bg-gray-200" active-class="font-semibold text-blue-600">Solicitudes</router-link>
+          </li>
+          <li>
+            <router-link to="/create" class="px-3 py-1 rounded hover:bg-gray-200" active-class="font-semibold text-blue-600">Nueva solicitud</router-link>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main class="max-w-4xl mx-auto bg-white p-6 rounded shadow">
+      <router-view />
+    </main>
+  </div>
 </template>
 
-<style scoped>
-header {
-  line-height: 1.5;
-}
-
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
-}
-</style>
+<script setup lang="ts"></script>
