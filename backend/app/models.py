@@ -9,6 +9,15 @@ class Status(str, Enum):
     rejected = "rejected"
     requires_information = "requires_information"
 
+class VerificationRequestCreate(SQLModel):
+    full_name: str
+    email: str
+    phone: str
+    country: str
+    document_type: str
+    document_number: str
+    document_url: Optional[str] = None
+
 class VerificationRequest(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
     full_name: str

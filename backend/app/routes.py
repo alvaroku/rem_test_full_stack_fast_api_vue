@@ -1,15 +1,19 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
 from typing import List, Optional
 from sqlmodel import Session
+from pydantic import BaseModel
 from .db import get_session
 from . import crud
-from .models import VerificationRequest, Status
+from .models import VerificationRequest, VerificationRequestCreate, Status
+
+class StatusUpdate(BaseModel):
+    status: Status
 
 router = APIRouter()
 
 
 @router.post("/requests", response_model=VerificationRequest)
-def create_request(payload: VerificationRequest, session: Session = Depends(get_session)):
+def create_request(payload: VerificationRequestCreate, session: Session = Depends(get_session)):
     data = payload.model_dump(exclude_unset=True)
     req = crud.create_request(session, data)
     return req
@@ -28,10 +32,9 @@ def get_request(request_id: int, session: Session = Depends(get_session)):
         raise HTTPException(status_code=404, detail="Request not found")
     return req
 
-
 @router.patch("/requests/{request_id}/status", response_model=VerificationRequest)
-def patch_status(request_id: int, status: Status, session: Session = Depends(get_session)):
-    req = crud.update_status(session, request_id, status)
+def patch_status(request_id: int, status_update: StatusUpdate, session: Session = Depends(get_session)):
+    req = crud.update_status(session, request_id, status_update.status)
     if not req:
         raise HTTPException(status_code=404, detail="Request not found")
     return req

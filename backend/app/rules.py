@@ -31,7 +31,7 @@ def compute_risk_score(data: dict) -> int:
 
 def risk_level_from_score(score: int) -> str:
     if score >= 60:
-        return "high"
+        return "alto"
     if score >= 30:
-        return "medium"
-    return "low"
+        return "medio"
+    return "bajo"
