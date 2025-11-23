@@ -4,16 +4,16 @@
       <h2 class="text-xl font-medium">Solicitudes</h2>
     </div>
 
-    <div class="mb-4 flex gap-2">
-      <input v-model="q" placeholder="Buscar por nombre" class="border px-2 py-1 rounded" />
-      <select v-model="status" class="border px-2 py-1 rounded">
+    <div class="mb-4 flex flex-col sm:flex-row gap-2">
+      <input v-model="q" placeholder="Buscar por nombre" class="flex-1 border px-3 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+      <select v-model="status" class="flex-1 sm:flex-none sm:min-w-[180px] border px-3 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
         <option value="">Todos los estados</option>
         <option value="pending">Pendiente</option>
         <option value="approved">Aprobada</option>
         <option value="rejected">Rechazada</option>
         <option value="requires_information">Requiere información</option>
       </select>
-      <button @click="fetch()" class="px-3 py-1 bg-gray-200 rounded">Filtrar</button>
+      <button @click="fetch()" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 sm:min-w-[100px]">Filtrar</button>
     </div>
     <div v-if="loading" class="mb-4">Cargando...</div>
     <div v-if="error" class="text-red-600 mb-4">{{ error }}</div>
@@ -128,7 +128,8 @@
         <div class="mt-3 flex space-x-2">
           <router-link 
             :to="`/requests/${r.id}`" 
-            class="inline-flex items-center justify-center px-6 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 min-w-[120px]"
+            class="inline-flex items-center justify-center px-6 py-2 border border-transparent text-sm leading-4 font-medium rounded-md bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 min-w-[120px]"
+            style="color: white !important;"
           >
             Ver Detalle
           </router-link>
