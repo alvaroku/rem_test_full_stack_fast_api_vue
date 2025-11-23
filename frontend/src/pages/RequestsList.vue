@@ -56,7 +56,8 @@
               <div class="flex space-x-2">
                 <router-link 
                   :to="`/requests/${r.id}`" 
-                  class="inline-flex items-center px-3 py-1 border border-transparent text-xs leading-4 font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+                  class="inline-flex items-center justify-center px-6 py-2 border border-transparent text-sm leading-4 font-medium rounded-md bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 min-w-[80px]"
+                  style="color: white !important;"
                 >
                   Ver
                 </router-link>
@@ -127,9 +128,9 @@
         <div class="mt-3 flex space-x-2">
           <router-link 
             :to="`/requests/${r.id}`" 
-            class="inline-flex items-center px-3 py-1 border border-transparent text-xs leading-4 font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+            class="inline-flex items-center justify-center px-6 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 min-w-[120px]"
           >
-          Ver Detalle
+            Ver Detalle
           </router-link>
           <div class="relative inline-block text-left">
             <button 
