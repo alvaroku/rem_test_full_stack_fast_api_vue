@@ -19,6 +19,6 @@ export async function getRequest(id: number) {
 }
 
 export async function updateStatus(id: number, status: string) {
-  const res = await client.patch(`/requests/${id}/status`, null, { params: { status } })
+  const res = await client.patch(`/requests/${id}/status`, { status })
   return res.data
 }
