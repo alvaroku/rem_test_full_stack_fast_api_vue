@@ -1,0 +1,87 @@
+services:
+  # Base de datos PostgreSQL
+  db:
+    image: postgres:17
+    container_name: kyc_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 2305
+      POSTGRES_DB: test_rem_db
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --lc-collate=C --lc-ctype=C"
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db:/docker-entrypoint-initdb.d
+    networks:
+      - kyc_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d test_rem_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Backend FastAPI
+  backend:
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: kyc_backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:2305@db:5432/test_rem_db
+      DEBUG: "True"
+      CORS_ORIGINS: "http://localhost:5173,http://127.0.0.1:5173"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    networks:
+      - kyc_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/docs"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+
+  # Frontend Vue 3
+  frontend:
+    image: node:24.11.0-alpine
+    container_name: kyc_frontend
+    restart: unless-stopped
+    working_dir: /app
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      - NODE_ENV=development
+      - VITE_API_BASE_URL=http://localhost:8000/api
+      - CHOKIDAR_USEPOLLING=true
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    networks:
+      - kyc_network
+    command: >
+      sh -c "
+        echo 'Instalando dependencias...' &&
+        npm install --silent &&
+        echo 'Iniciando servidor de desarrollo...' &&
+        npm run dev -- --host 0.0.0.0 --port 5173
+      "
+
+networks:
+  kyc_network:
+    driver: bridge
+    name: kyc_network
+
+volumes:
+  postgres_data:
+    name: kyc_postgres_data
