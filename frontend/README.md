@@ -1,42 +1,101 @@
-# frontend
+# Frontend - Sistema KYC Vue 3
 
-This template should help get you started developing with Vue 3 in Vite.
+Esta es la interfaz de usuario del sistema KYC construida con Vue 3, TypeScript, Vite y Tailwind CSS.
 
-## Recommended IDE Setup
+## Requisitos Previos
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- Node.js 24.11.0 (recomendado)
 
-## Recommended Browser Setup
+## Tecnologías
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd) 
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+- **Vue 3** - Framework frontend progresivo
+- **TypeScript** - Tipado estático para JavaScript
+- **Vite** - Herramienta de desarrollo rápida
+- **Tailwind CSS** - Framework CSS utility-first
+- **Vue Router** - Enrutamiento para aplicaciones SPA
 
-## Type Support for `.vue` Imports in TS
+## Configuración del Proyecto
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+### 1. Verificar Versión de Node.js
 
-## Customize configuration
+```powershell
+# Verificar que tienes Node.js instalado
+node -v
+# Debería mostrar v24.11.0 o superior
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+npm -v
+# Verificar versión de npm
+```
 
-## Project Setup
+### 2. Instalar Dependencias
 
-```sh
+```powershell
+# Instalar todas las dependencias del proyecto
 npm install
 ```
 
-### Compile and Hot-Reload for Development
+### 3. Configuración del Entorno
 
-```sh
+```powershell
+# Copiar archivo de configuración de ejemplo
+copy .env.example .env
+
+# Editar .env si es necesario para configurar la URL del backend
+# VITE_API_BASE_URL=http://localhost:8000
+```
+
+### 4. Levantar Servidor de Desarrollo
+
+```powershell
+# Iniciar servidor de desarrollo con recarga automática
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+## Acceso a la Aplicación
 
-```sh
-npm run build
+Una vez iniciado el servidor de desarrollo:
+
+- **Aplicación Frontend**: http://localhost:5173
+- **Modo de desarrollo**: Recarga automática habilitada
+
+## Estructura del Proyecto
+
+```
+frontend/
+├── src/
+│   ├── components/          # Componentes reutilizables
+│   ├── pages/              # Páginas de la aplicación
+│   │   ├── RequestsList.vue    # Lista de solicitudes
+│   │   ├── RequestCreate.vue   # Crear nueva solicitud
+│   │   └── RequestDetail.vue   # Detalle de solicitud
+│   ├── router/             # Configuración de rutas
+│   ├── assets/             # Recursos estáticos
+│   ├── api.ts             # Cliente HTTP para API
+│   ├── App.vue            # Componente principal
+│   └── main.ts            # Punto de entrada
+├── public/                 # Archivos públicos
+├── .env                   # Variables de entorno
+├── package.json           # Dependencias y scripts
+└── vite.config.ts         # Configuración de Vite
+```
+
+## Scripts Disponibles
+
+```powershell
+# Desarrollo con recarga automática
+npm run dev
+```
+
+## Características
+
+- **Interfaz responsiva**: Adaptada para desktop y móvil
+- **Gestión de estado**: Reactivo con Vue 3
+- **Tipado fuerte**: TypeScript en toda la aplicación
+- **Estilos modernos**: Tailwind CSS para diseño rápido
+- **Navegación SPA**: Vue Router para enrutamiento
+- **Hot Reload**: Desarrollo rápido con Vite
+
+### Variables de Entorno
+```bash
+VITE_API_BASE_URL=http://localhost:8000
 ```
